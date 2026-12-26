@@ -26,7 +26,7 @@ How to read this file:
 |---|---|
 | law files in this registry | 84 |
 | on the public law graph | 84 |
-| on the public law graph with a different version or status than here | 0 |
+| on the public law graph with a different version or status than here | 13 |
 | not yet on delphibio.org | 0 |
 | with at least one linked claim | 32 |
 | with at least one data-test run on a linked claim | 18 |
@@ -133,9 +133,9 @@ Across all laws: 44 distinct claims, 27 distinct data-test runs, 26 distinct tes
 
 Isometry fails within a species
 
-- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/E1.json)
+- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/E1.json)
 - Lean: [`lean/Delphi/Empirical.lean`](lean/Delphi/Empirical.lean), `Delphi.Empirical.not_isometric_area`, structure `Delphi.Empirical.WithinSpeciesAllometry`
-- Law graph: <https://delphibio.org/laws/#E1>
+- Law graph: <https://delphibio.org/laws/#E1>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -152,9 +152,9 @@ Isometry fails within a species
 
 The fitted mass exponent lies in \[2.90, 3.02\]
 
-- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.1.0; [law file](lean/registry/laws/E2.json)
+- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.1.1; [law file](lean/registry/laws/E2.json)
 - Lean: [`lean/Delphi/Empirical.lean`](lean/Delphi/Empirical.lean), `Delphi.Empirical.weight_ratio_band`, structure `Delphi.Empirical.MassExponentBand`
-- Law graph: <https://delphibio.org/laws/#E2>
+- Law graph: <https://delphibio.org/laws/#E2>. The law graph has a different copy of this law: version 1.1.0 there, 1.1.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -171,9 +171,9 @@ The fitted mass exponent lies in \[2.90, 3.02\]
 
 Efficiency and O2 delivery lie in the ranges the cited sources support (widened after measured zebrafish)
 
-- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 2.1.0; [law file](lean/registry/laws/E3.json)
+- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 2.1.1; [law file](lean/registry/laws/E3.json)
 - Lean: [`lean/Delphi/Empirical.lean`](lean/Delphi/Empirical.lean), `Delphi.Empirical.aerobicCeilingV2_le`, structure `Delphi.Empirical.TeleostAerobicV2`
-- Law graph: <https://delphibio.org/laws/#E3>
+- Law graph: <https://delphibio.org/laws/#E3>. The law graph has a different copy of this law: version 2.1.0 there, 2.1.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -186,9 +186,9 @@ Efficiency and O2 delivery lie in the ranges the cited sources support (widened 
 
 Gills do not ventilate in air
 
-- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/E4.json)
+- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/E4.json)
 - Lean: [`lean/Delphi/Empirical.lean`](lean/Delphi/Empirical.lean), `Delphi.Empirical.stored_power_le`, structure `Delphi.Empirical.NoAerialUptake`
-- Law graph: <https://delphibio.org/laws/#E4>
+- Law graph: <https://delphibio.org/laws/#E4>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -201,9 +201,9 @@ Gills do not ventilate in air
 
 The observed pectoral/SL range
 
-- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/E5.json)
+- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/E5.json)
 - Lean: [`lean/Delphi/Empirical.lean`](lean/Delphi/Empirical.lean), `Delphi.Empirical.finRatio_outside`, structure `Delphi.Empirical.measuredFinRatio`
-- Law graph: <https://delphibio.org/laws/#E5>
+- Law graph: <https://delphibio.org/laws/#E5>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -220,9 +220,9 @@ The observed pectoral/SL range
 
 "required for" is never propagated down part\_of
 
-- Registry: status `accepted`, class `convention`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/E6.json)
+- Registry: status `accepted`, class `convention`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/E6.json)
 - Lean: [`lean/Delphi/Empirical.lean`](lean/Delphi/Empirical.lean), `Delphi.Empirical.requiredFor_not_propagated_of_check`, structure `Delphi.Empirical.requiredForNotPropagatedB`
-- Law graph: <https://delphibio.org/laws/#E6>
+- Law graph: <https://delphibio.org/laws/#E6>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -232,9 +232,9 @@ The observed pectoral/SL range
 
 A lever lethal before the scoring stage cannot produce the phenotype
 
-- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/E7.json)
+- Registry: status `accepted`, class `empirical-observation`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/E7.json)
 - Lean: [`lean/Delphi/Empirical.lean`](lean/Delphi/Empirical.lean), `Delphi.Empirical.cannot_score_of_lethal_before`, structure `Delphi.Empirical.CanScore`
-- Law graph: <https://delphibio.org/laws/#E7>
+- Law graph: <https://delphibio.org/laws/#E7>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -349,9 +349,9 @@ Wide-strip bilayer curvature: plane-strain restraint multiplies Timoshenko curva
 
 Bistable Vmem pattern memory: threshold barrier and cut-invariant gap-junction network
 
-- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/bioelectric-bistable-memory.json)
+- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/bioelectric-bistable-memory.json)
 - Lean: [`lean/Delphi/BioelectricMemory.lean`](lean/Delphi/BioelectricMemory.lean), `Delphi.BioelectricMemory.bistable_memory_law`, structure `Delphi.BioelectricMemory.BistableVmem`
-- Law graph: <https://delphibio.org/laws/#bioelectric-bistable-memory>
+- Law graph: <https://delphibio.org/laws/#bioelectric-bistable-memory>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims (4):
   - [`levin-2016-allen-whitepaper-08`](https://delphibio.org/claim-graph.html?claim=levin-2016-allen-whitepaper-08): Voltage-gated channels and gap junctions form circuits distinct from GRNs. Linked via `declared`. Proof status of the claim in the claim graph: `untested`.
   - [`levin-2016-allen-whitepaper-12`](https://delphibio.org/claim-graph.html?claim=levin-2016-allen-whitepaper-12): Brief bioelectric perturbation permanently rewrites planaria to regenerate two heads. Linked via `declared`. Proof status of the claim in the claim graph: `untested`.
@@ -398,9 +398,9 @@ Bragg's law on a cubic lattice: the (100), (110), (111) glancing angles have sin
 
 Dry Coulomb ground contact: positive normal reaction, static stick threshold tan θ ≤ μ, and sliding acceleration bound
 
-- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `physical`, version 1.0.0; [law file](lean/registry/laws/coulomb-ground-contact.json)
+- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `physical`, version 1.0.1; [law file](lean/registry/laws/coulomb-ground-contact.json)
 - Lean: [`lean/Delphi/CoulombContact.lean`](lean/Delphi/CoulombContact.lean), `Delphi.CoulombContact.coulomb_contact_law`, structure `Delphi.CoulombContact.InclinedCoulombBlock`
-- Law graph: <https://delphibio.org/laws/#coulomb-ground-contact>
+- Law graph: <https://delphibio.org/laws/#coulomb-ground-contact>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -863,9 +863,9 @@ Neutral substitution rate equals the mutation rate
 
 LIF spiking neuron: subthreshold trapping, refractory rate ceiling, and spike-train capacity
 
-- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/lif-spiking-state-bounds.json)
+- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/lif-spiking-state-bounds.json)
 - Lean: [`lean/Delphi/LeakyIntegrateFire.lean`](lean/Delphi/LeakyIntegrateFire.lean), `Delphi.LeakyIntegrateFire.lif_spiking_state_bounds`, structure `Delphi.LeakyIntegrateFire.LIFNeuron`
-- Law graph: <https://delphibio.org/laws/#lif-spiking-state-bounds>
+- Law graph: <https://delphibio.org/laws/#lif-spiking-state-bounds>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims (4):
   - [`hodgkin1952-01`](https://delphibio.org/claim-graph.html?claim=hodgkin1952-01): Each ionic current is a driving force times a conductance. Linked via `declared`. Proof status of the claim in the claim graph: `untested`.
   - [`hodgkin1952-04`](https://delphibio.org/claim-graph.html?claim=hodgkin1952-04): The equations reproduce the action potential and its propagation velocity. Linked via `declared`. Proof status of the claim in the claim graph: `untested`.
@@ -934,9 +934,9 @@ Thompson's muscle-power premise P = f p M (retired)
 
 Passive RC gap-junction network: voltage envelope, topology-invariant spatial mean decay, and uncoupled rest invariance
 
-- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/passive-rc-network.json)
+- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `biological`, version 1.0.1; [law file](lean/registry/laws/passive-rc-network.json)
 - Lean: [`lean/Delphi/PassiveRCNetwork.lean`](lean/Delphi/PassiveRCNetwork.lean), `Delphi.PassiveRC.passive_rc_network_law`, structure `Delphi.PassiveRC.PassiveRCCell`
-- Law graph: <https://delphibio.org/laws/#passive-rc-network>
+- Law graph: <https://delphibio.org/laws/#passive-rc-network>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -1003,9 +1003,9 @@ Minimum flight speed rises with altitude (ISA troposphere)
 
 Boyle's law: a closed swim bladder shrinks with depth (pressure p0 + rho g d)
 
-- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `physical`, version 2.0.0; [law file](lean/registry/laws/perturb-pressure.json)
+- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `physical`, version 2.0.1; [law file](lean/registry/laws/perturb-pressure.json)
 - Lean: [`lean/Delphi/Hydrostatics.lean`](lean/Delphi/Hydrostatics.lean), `Delphi.Hydro.closed_bladder_rules_out`, structure `Delphi.Hydro.WaterColumn`
-- Law graph: <https://delphibio.org/laws/#perturb-pressure>
+- Law graph: <https://delphibio.org/laws/#perturb-pressure>. The law graph has a different copy of this law: version 2.0.0 there, 2.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):
@@ -1121,9 +1121,9 @@ Plateau's first rule: three equal-tension walls meet at 120 degrees
 
 Rigid-body ballistic kinematics: mechanical energy conservation, apex ceiling, and positive flight range
 
-- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `physical`, version 1.0.0; [law file](lean/registry/laws/rigid-body-kinematics.json)
+- Registry: status `candidate`, class `theorem-from-hypothesis`, kind `physical`, version 1.0.1; [law file](lean/registry/laws/rigid-body-kinematics.json)
 - Lean: [`lean/Delphi/RigidBodyKinematics.lean`](lean/Delphi/RigidBodyKinematics.lean), `Delphi.RigidBodyKinematics.rigid_body_kinematics_law`, structure `Delphi.RigidBodyKinematics.FreeFallBody`
-- Law graph: <https://delphibio.org/laws/#rigid-body-kinematics>
+- Law graph: <https://delphibio.org/laws/#rigid-body-kinematics>. The law graph has a different copy of this law: version 1.0.0 there, 1.0.1 here. The claims, tests and taxa below are those joined to the copy there
 - Claims: none linked
 - Data tests: none, because no claim is linked
 - Scope taxa and their dataset records (1 taxon):

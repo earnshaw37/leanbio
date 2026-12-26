@@ -1,6 +1,6 @@
 {
   "law_id": "rigid-body-kinematics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "physical",
   "class": "theorem-from-hypothesis",
   "status": "candidate",
@@ -10,9 +10,10 @@
     "module": "lean/Delphi/RigidBodyKinematics.lean",
     "theorem": "Delphi.RigidBodyKinematics.rigid_body_kinematics_law",
     "structure": "Delphi.RigidBodyKinematics.FreeFallBody",
-    "commit": "253f76fcd7972f39ad787388fd3bfe84bbd2241a",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "5450e387f6a82ccc9a22844eda361b0d0c12e74ffbfa5a5d3636c58cc7038c9f",
-    "content_hash": "cbc9053edbe02051992d180ee5f88e4ca796fea67f3ab271c8df749706cbbfce"
+    "theorem_sha256": "bd0b3625c7ff8da50c4163dbf23f74182bd4a7725cac00447c8d85adbfd086ce",
+    "content_hash": "530cbb8eac278c6a13ac4c98206bd63b82ca66db3b051789677674970458007d"
   },
   "statement_en": "For a free rigid body of positive mass m > 0 launched under uniform vertical gravity g > 0 from height z0 with positive horizontal and upward initial velocities vx0 > 0, vz0 > 0 (named hypothesis FreeFallBody): (1) translational mechanical energy E(t) = 1/2 m (vx0^2 + vz(t)^2) + m g z(t) is conserved identically for all t (RB1); (2) trajectory height never exceeds the ballistic apex H = z0 + vz0^2 / (2 g) (RB2), attains H exactly at t* = vz0 / g, and returns to z0 at flight time T = 2 vz0 / g; (3) level-ground ballistic range R = 2 vx0 vz0 / g is strictly positive.",
   "hypotheses": [
@@ -104,7 +105,7 @@
     "RB2"
   ],
   "introduced_in": null,
-  "supersedes": null,
+  "supersedes": "rigid-body-kinematics@1.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -118,7 +119,12 @@
       "version": "1.0.0",
       "date": "2026-12-09",
       "change": "propose.mjs against lawset 1.8.1: candidate"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "cbc9053edbe02051992d180ee5f88e4ca796fea67f3ab271c8df749706cbbfce"
+  "content_hash": "530cbb8eac278c6a13ac4c98206bd63b82ca66db3b051789677674970458007d"
 }

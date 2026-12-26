@@ -1,6 +1,6 @@
 {
   "law_id": "lif-spiking-state-bounds",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
   "domain": "bioelectricity",
@@ -17,9 +17,10 @@
     "module": "lean/Delphi/LeakyIntegrateFire.lean",
     "theorem": "Delphi.LeakyIntegrateFire.lif_spiking_state_bounds",
     "structure": "Delphi.LeakyIntegrateFire.LIFNeuron",
-    "commit": "4f2730495980a1ee045a151236beedf8f51c24f0",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "b4d084a1bf8036689a44560e96f53741d9fe1143873b4e693467742a158a2608",
-    "content_hash": "1a310726442b00514ccf77a3ce239c70958037aa0ff637087f1df8f1c70e1a3a"
+    "theorem_sha256": "a690e65dfb1007c7070b749d1a8942988370fce1db3406d082a6cc150dd7989b",
+    "content_hash": "7e9a671eead6fcb7d61f463d2a1a3947ecbefeb64d37710a4dae65a81679e838"
   },
   "statement_en": "For a leaky integrate-and-fire (LIF) spiking neuron with leak reversal potential E_L < V_th, reset potential V_reset < V_th, leak conductance g_L > 0, membrane capacitance C_m > 0, and absolute refractory period tau_ref > 0 (named hypothesis LIFNeuron, with tau_m = C_m / g_L and rheobase I_rh = g_L * (V_th - E_L)): (1) the resting and reset potentials are admissible subthreshold states (V < V_th) and tau_ref is an admissible refractory clock; (2) any differentiable subthreshold trajectory obeying C_m * V'(t) = -g_L * (V - E_L) + I(t) with time-varying input I(t) <= I_rh starting strictly below V_th satisfies V(t1) - V_th <= (V(t0) - V_th) * exp(-(t1 - t0)/tau_m) < 0 and cannot cross threshold (NE1); (3) for every constant suprathreshold current I > I_rh, the exact interspike interval T_ISI(I) = tau_ref + tau_m * ln((V_inf(I) - V_reset)/(V_inf(I) - V_th)) strictly exceeds tau_ref so the firing rate f(I) is strictly increasing and bounded below r_max = 1 / tau_ref, and any refractory-admissible spike train of k spikes whose refractory intervals fit in duration T > 0 satisfies k / T <= 1 / tau_ref (NE2); (4) for any binary binned spike train of bin width Delta_t > 0 and firing probability p = r * Delta_t in (0, 1), the marginal binary entropy rate satisfies h2(r * Delta_t) / Delta_t <= 1 / Delta_t and obeys the Rieke-Strong bits-per-spike bound r * log2(e / (r * Delta_t)), tightened by refractoriness to h2(Delta_t / tau_ref) / Delta_t whenever Delta_t <= tau_ref / 2 and r <= 1 / tau_ref (NE3).",
   "hypotheses": [
@@ -137,7 +138,7 @@
     "NE3"
   ],
   "introduced_in": null,
-  "supersedes": null,
+  "supersedes": "lif-spiking-state-bounds@1.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -151,7 +152,12 @@
       "version": "1.0.0",
       "date": "2026-12-02",
       "change": "propose.mjs against lawset 1.8.1: candidate"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "1a310726442b00514ccf77a3ce239c70958037aa0ff637087f1df8f1c70e1a3a"
+  "content_hash": "7e9a671eead6fcb7d61f463d2a1a3947ecbefeb64d37710a4dae65a81679e838"
 }

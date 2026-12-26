@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Cut a new law-set release from the current law files.
 //   node lean/registry/release.mjs <semver> "<one-line note>" [--dry-run]
-// Refuses when: a law's content_hash does not match its content (edit without a version bump), the version is
+// Refuses when a declaration pin or content_hash differs from its source, the version is
 // not greater than the current one, or an 'accepted' law has no approval.approved_by_role (or the field looks
 // like a personal identifier: it must be a lowercase role such as "project-lead" or "lean-assessor").
 // Promotion to 'accepted' is a HUMAN edit to the law file; this script only checks that the edit was made.
@@ -9,13 +9,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { REG, LAWSETS_DIR, loadLaws, loadLawset, readJson, writeJson, contentHash, semverCmp, gitHead } from './registry-lib.mjs';
+import { REG, LAWSETS_DIR, loadLaws, loadLawset, readJson, writeJson, contentHash, pinProblems, semverCmp, gitHead } from './registry-lib.mjs';
 
 export const ROLE_RE = /^(human:)?[a-z][a-z0-9-]*$/; // a role, optionally marked human: (e.g. human:project-lead); never a personal identifier
 
 export function releaseProblems(laws) {
   const p = [];
   for (const l of laws) {
+    p.push(...pinProblems(l));
     if (contentHash(l) !== l.content_hash) p.push(`${l.law_id}: content_hash does not match its content (bump version and recompute)`);
     if (l.status === 'accepted') {
       const role = l.approval && l.approval.approved_by_role;

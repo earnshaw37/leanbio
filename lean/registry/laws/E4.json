@@ -1,6 +1,6 @@
 {
   "law_id": "E4",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "biological",
   "class": "empirical-observation",
   "domain": "physiology",
@@ -11,9 +11,10 @@
     "module": "lean/Delphi/Empirical.lean",
     "theorem": "Delphi.Empirical.stored_power_le",
     "structure": "Delphi.Empirical.NoAerialUptake",
-    "commit": "ba62f1688beb79c27f21cd3a3c060f66c674c2df",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "4c72a3b9f9aa39fe7f631a71920581a82aa3b3fab15b9b676021a289eae47d75",
-    "content_hash": "5e26ef0dda3272d4e73c4d38370000aa70a4da0fa9c2c8b11b85e2067c71ecba"
+    "theorem_sha256": "454c7c1db972b4a0c3e8d1b1cf78ed31d49ae312fa83b747cd6bb93b90b7db46",
+    "content_hash": "379156826fe2619a266ba80d8cb7267dd47cc3f5d761526527c166bafe2e99f7"
   },
   "statement_en": "uptakeInAir = 0; hence over a flight of duration t the mean aerobic power is at most E S / t for an O2 store S.",
   "hypotheses": [
@@ -81,7 +82,7 @@
     "E4"
   ],
   "introduced_in": "1.0.0",
-  "supersedes": null,
+  "supersedes": "E4@1.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -100,7 +101,12 @@
       "version": "1.0.0",
       "date": "2026-11-01",
       "change": "bootstrapped from lean/laws.json (status there: \"empirical\")"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "5e26ef0dda3272d4e73c4d38370000aa70a4da0fa9c2c8b11b85e2067c71ecba"
+  "content_hash": "379156826fe2619a266ba80d8cb7267dd47cc3f5d761526527c166bafe2e99f7"
 }

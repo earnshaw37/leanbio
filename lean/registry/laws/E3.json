@@ -1,6 +1,6 @@
 {
   "law_id": "E3",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "kind": "biological",
   "class": "empirical-observation",
   "domain": "physiology",
@@ -11,9 +11,10 @@
     "module": "lean/Delphi/Empirical.lean",
     "theorem": "Delphi.Empirical.aerobicCeilingV2_le",
     "structure": "Delphi.Empirical.TeleostAerobicV2",
-    "commit": "09f1133caef5aff12ff07eaaeae343da57401d57+dirty",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "abcab19c8dd0352486e8422b97c1846be2e78bf467f59f04e08140caa71db00c",
-    "content_hash": "1eea4e2760f44d835b32c3a65eadcb831131dd69b8ae03e0abbdc9dcb0f7b289"
+    "theorem_sha256": "c6919e6e5aeb3b8eebe524ea95e7d98bf2b4c028fa3fe025e7e51a6390a8f1b0",
+    "content_hash": "f03fae1d6b4e8f092170076ec7bedcd099165cd5633fecb362f919e8057a2bac"
   },
   "statement_en": "eta <= 0.23, oxycaloric <= 19.35 J/ml and O2 delivery Q*Ca <= 0.0187 ml O2/s (1600 mg O2 kg^-1 h^-1 at 0.06 kg) imply an aerobic ceiling of at most 0.0833 W.",
   "hypotheses": [
@@ -123,7 +124,7 @@
     "E3"
   ],
   "introduced_in": "1.0.0",
-  "supersedes": "E3@2.0.0",
+  "supersedes": "E3@2.1.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -152,7 +153,12 @@
       "version": "2.1.0",
       "date": "2026-11-01",
       "change": "2.0.0 -> 2.1.0, WORDING ONLY: scope.applies_to and scope.excludes state that the bound is on sustained aerobic power DEMAND and does not apply to unpowered descent or glide. The Lean statement, hypotheses and numbers are unchanged (statement_sha256 identical). Prompted by accepted-law reds on real Park and Choi flying fish making realistic glide claims."
+    },
+    {
+      "version": "2.1.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "1eea4e2760f44d835b32c3a65eadcb831131dd69b8ae03e0abbdc9dcb0f7b289"
+  "content_hash": "f03fae1d6b4e8f092170076ec7bedcd099165cd5633fecb362f919e8057a2bac"
 }

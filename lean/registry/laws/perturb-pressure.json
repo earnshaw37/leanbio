@@ -1,6 +1,6 @@
 {
   "law_id": "perturb-pressure",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "kind": "physical",
   "class": "theorem-from-hypothesis",
   "domain": "biomechanics",
@@ -11,9 +11,10 @@
     "module": "lean/Delphi/Hydrostatics.lean",
     "theorem": "Delphi.Hydro.closed_bladder_rules_out",
     "structure": "Delphi.Hydro.WaterColumn",
-    "commit": "b18ef062300f4ec804b79590e8aba1988fd91096",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "c631efd664319efa781fdba894c2ae7f2e5e7b928ca24088a1d40f976ba161a9",
-    "content_hash": "945257ac4b41c249b0b63c21bce37bdbd154214d89958f13a285b5f22b6f0662"
+    "theorem_sha256": "7e8061c7306e0c9bb203f71ba7c3e380a77c92d5c9de98dd29b7ac465fdaddcb",
+    "content_hash": "890e398e5e02946d967022f2e0b588f8ef81705ffe51458ef3b902eb8438dbc9"
   },
   "statement_en": "With absolute pressure p0 + rho g d (surface pressure p0, water density rho and gravity g as named hypotheses) and P(d) V(d) constant (closed bladder, fixed temperature, quasi-static), the bladder volume at depth d is V(0) p0 / (p0 + rho g d); a closed bladder claiming more volume at depth is ruled out. The v1 '1 atm per 10 m' law is the instance rho g = 10132.5 Pa/m (oneAtmPer10m).",
   "hypotheses": [
@@ -86,7 +87,7 @@
     "P3"
   ],
   "introduced_in": "1.4.0",
-  "supersedes": "perturb-pressure@1.0.0",
+  "supersedes": "perturb-pressure@2.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -106,7 +107,12 @@
       "version": "2.0.0",
       "date": "2026-11-01",
       "change": "propose.mjs against lawset 1.3.0: candidate"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "945257ac4b41c249b0b63c21bce37bdbd154214d89958f13a285b5f22b6f0662"
+  "content_hash": "890e398e5e02946d967022f2e0b588f8ef81705ffe51458ef3b902eb8438dbc9"
 }

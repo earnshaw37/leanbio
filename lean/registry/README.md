@@ -50,10 +50,12 @@ version           semver of THIS law; bump on any change to the hashed content
 kind              'physical' | 'biological'
 class             'theorem' | 'theorem-from-hypothesis' | 'named-hypothesis' | 'empirical-observation' | 'convention' | 'gap'
 status            'proposed' | 'candidate' | 'accepted' | 'contested' | 'retired'
-lean_ref          {module, theorem, structure?, commit, statement_sha256, content_hash}
-                  module: path under the repo (lean/Delphi/X.lean); theorem: fully qualified name or null;
-                  statement_sha256: sha256 of the theorem/structure statement text in the module at `commit`;
-                  content_hash: same value as the top-level content_hash (kept here for the loader)
+lean_ref          {module, theorem, structure?, commit, statement_sha256, theorem_sha256?, content_hash}
+                  module            path under the repo (lean/Delphi/X.lean)
+                  theorem           fully qualified name or null
+                  statement_sha256  hash of the structure or definition if named, otherwise the theorem
+                  theorem_sha256    separate theorem hash when both declarations are named
+                  content_hash      same value as the top-level content_hash (kept here for the loader)
 statement_en      plain-English statement
 hypotheses        [{name, statement, value?, unit?, source?}]  named empirical premises, never `axiom`
 scope             {taxa:[...], life_stages:[...], ranges:{quantity:{min,max,unit}}, kernelChecked:[...], assumed:[...]}
@@ -73,10 +75,32 @@ history           [{version, date, change}]
 content_hash      sha256 over the canonical JSON of the hashed fields (below)
 ```
 
-Hashed fields: `law_id, version, kind, class, lean_ref.module, lean_ref.theorem, lean_ref.structure,
-lean_ref.statement_sha256, statement_en, hypotheses, scope, shared_scope, non_vacuity_witness`. Status,
-approval, history and evidence are NOT hashed: a law changes status without changing what it says. Any edit
-to a hashed field must bump `version`; test.mjs fails if a hash does not match.
+The content hash covers `law_id, version, kind, class, lean_ref.module, lean_ref.theorem, lean_ref.structure,
+lean_ref.statement_sha256, lean_ref.theorem_sha256, statement_en, hypotheses, scope, shared_scope,
+non_vacuity_witness, browser_check`. Status, approval, history and evidence are excluded. Any edit to a
+hashed field requires a new law version.
+
+### Declaration pins
+
+`build-registry.mjs` and `propose.mjs` use `statementPins` in `registry-lib.mjs`. It hashes each declaration
+with SHA-256 over the UTF-8 text returned by `statementText` in the same module. That helper strips comments,
+normalizes whitespace and omits theorem proofs. A definition's body is part of its statement.
+
+| Named declarations | `statement_sha256` | `theorem_sha256` |
+|---|---|---|
+| None | `null` | omitted |
+| Structure or definition only | structure or definition | omitted |
+| Theorem only | theorem | omitted |
+| Both | structure or definition | theorem |
+
+`test.mjs` and `release.mjs` enforce this table for current files. The schema also accepts older pairs
+without a theorem pin. Reproduce a historical lawset with `loadLawVersion(id, version)` and the pinned
+content hash. Its declarations may differ from today's source.
+
+Like `browser_check`, an absent `theorem_sha256` stays `undefined` in `hashedView` so `canonical` omits it.
+An explicit `null` would change the hash. Adding a pin requires archiving the prior version and updating
+both copies of `content_hash`. Upgrade readers that recompute hashes before releasing a lawset with these
+pins. Older readers omit the new field and will reject the new hashes.
 
 ## Versions of one law
 

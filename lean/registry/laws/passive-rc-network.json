@@ -1,6 +1,6 @@
 {
   "law_id": "passive-rc-network",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
   "domain": "bioelectricity",
@@ -11,9 +11,10 @@
     "module": "lean/Delphi/PassiveRCNetwork.lean",
     "theorem": "Delphi.PassiveRC.passive_rc_network_law",
     "structure": "Delphi.PassiveRC.PassiveRCCell",
-    "commit": "4f2730495980a1ee045a151236beedf8f51c24f0",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "5303be8fae2c1b1728bc7fbb2a6eb3c19e054d88d704cd5a3c06a117c19ff3ec",
-    "content_hash": "9051b343a7d2cabe8f30f3e26f431a5fad20dfc180555ef6d47970492cc1817d"
+    "theorem_sha256": "67b7a5e82919182caca5bf98f64753e62bf23ed450b1dd5a464d9c4a67e11bf0",
+    "content_hash": "3f9336d35bc6880a8cdfbda8adb3f5da8536f294b2f69435b6981706c4a4bbab"
   },
   "statement_en": "For an n-cell tissue of uniform linear passive RC membranes obeying C_m * dV_i/dt = -g_leak*(V_i - E_leak) + sum_j G_ij*(V_j - V_i) with C_m > 0, g_leak > 0, and nonnegative pairwise gap-junction conductances G_ij >= 0 (named hypotheses PassiveRCCell and PassiveRCNetwork): (1) discrete maximum principle — no cell can exit the closed voltage envelope [min(min_j V_j(t0), E_leak), max(max_j V_j(t0), E_leak)] for any t1 >= t0 and any nonnegative coupling matrix G; (2) when G is symmetric (G_ij = G_ji) and n > 0, pairwise gap-junction currents cancel in sum, so the spatial mean voltage decays exponentially toward E_leak as (mean(V(t1)) - E_leak) = (mean(V(t0)) - E_leak) * exp(-(g_leak / C_m) * (t1 - t0)) independently of contact topology or coupling strength; (3) when G = 0 (uncoupled), every cell decays independently at time constant tau = C_m / g_leak, and any cell initialized at E_leak remains identically at E_leak.",
   "hypotheses": [
@@ -105,7 +106,7 @@
     "RC3"
   ],
   "introduced_in": null,
-  "supersedes": null,
+  "supersedes": "passive-rc-network@1.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -119,7 +120,12 @@
       "version": "1.0.0",
       "date": "2026-12-02",
       "change": "propose.mjs against lawset 1.8.1: candidate"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "9051b343a7d2cabe8f30f3e26f431a5fad20dfc180555ef6d47970492cc1817d"
+  "content_hash": "3f9336d35bc6880a8cdfbda8adb3f5da8536f294b2f69435b6981706c4a4bbab"
 }

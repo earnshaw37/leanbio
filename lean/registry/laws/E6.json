@@ -1,6 +1,6 @@
 {
   "law_id": "E6",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "biological",
   "class": "convention",
   "domain": "meta",
@@ -11,9 +11,10 @@
     "module": "lean/Delphi/Empirical.lean",
     "theorem": "Delphi.Empirical.requiredFor_not_propagated_of_check",
     "structure": "Delphi.Empirical.requiredForNotPropagatedB",
-    "commit": "ba62f1688beb79c27f21cd3a3c060f66c674c2df",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "18236c6758b94f4a9bb10032a4dfbf36a5fcd78643ec8883a09e99c424676d39",
-    "content_hash": "056856a04b0c58efa82bafcfdc77131cdc66ddee3aecf90f1d9cd70a26419802"
+    "theorem_sha256": "5a986cc8dd8fb5aa4965aa1c2ee6bdbe580bcb3c6811b77d7b4dc9f1004f53fb",
+    "content_hash": "09956d5bc8b16f03146d7e1163853fb75744de6546ba03351cea14a5bf21d2be"
   },
   "statement_en": "No row of the map whose link type is \"required for\" is derived by propagating a link down a part_of edge.",
   "hypotheses": [
@@ -63,7 +64,7 @@
   },
   "constraints": [],
   "introduced_in": "1.0.0",
-  "supersedes": null,
+  "supersedes": "E6@1.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -82,7 +83,12 @@
       "version": "1.0.0",
       "date": "2026-11-01",
       "change": "bootstrapped from lean/laws.json (status there: \"project convention (not an observation)\")"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "056856a04b0c58efa82bafcfdc77131cdc66ddee3aecf90f1d9cd70a26419802"
+  "content_hash": "09956d5bc8b16f03146d7e1163853fb75744de6546ba03351cea14a5bf21d2be"
 }

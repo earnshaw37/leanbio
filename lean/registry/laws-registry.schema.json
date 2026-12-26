@@ -22,9 +22,24 @@
         "theorem": { "type": ["string", "null"] },
         "structure": { "type": ["string", "null"] },
         "commit": { "type": ["string", "null"] },
-        "statement_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "statement_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "Hash of the normalized structure or definition when named, otherwise the theorem. Null for a law without a declaration." },
+        "theorem_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Hash of the normalized theorem statement when paired with a structure or definition. Required for current pairs by the registry checks. Older snapshots omit this field." },
         "content_hash": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
-      }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["theorem_sha256"] },
+          "then": {
+            "required": ["structure"],
+            "properties": {
+              "module": { "type": "string", "minLength": 1 },
+              "structure": { "type": "string", "minLength": 1 },
+              "theorem": { "type": "string", "minLength": 1 },
+              "statement_sha256": { "type": "string" }
+            }
+          }
+        }
+      ]
     },
     "statement_en": { "type": "string", "minLength": 1 },
     "hypotheses": {

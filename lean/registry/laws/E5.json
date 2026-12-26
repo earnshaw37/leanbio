@@ -1,6 +1,6 @@
 {
   "law_id": "E5",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "biological",
   "class": "empirical-observation",
   "domain": "allometry",
@@ -11,9 +11,10 @@
     "module": "lean/Delphi/Empirical.lean",
     "theorem": "Delphi.Empirical.finRatio_outside",
     "structure": "Delphi.Empirical.measuredFinRatio",
-    "commit": "ba62f1688beb79c27f21cd3a3c060f66c674c2df",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "0755c49e59c58bca6d8e332b30775c62362d08b9b06b4c76f36b10ddfde62866",
-    "content_hash": "6f0a70fc94f23d2e1383febf6f38054f1ef06329ea972da30fc5e188af084eac"
+    "theorem_sha256": "26c6fe5d6bc894b36acb1924a47049dac7e681a3afbc50968415eaa3f8274595",
+    "content_hash": "692777b41095c4afa3f6bdc64f2ded03f906cca189ca258cd257b4fa17439c3d"
   },
   "statement_en": "0.406 <= pectoral/SL <= 0.823 for a measured specimen; a design outside the range is above or below it.",
   "hypotheses": [
@@ -83,7 +84,7 @@
   },
   "constraints": [],
   "introduced_in": "1.0.0",
-  "supersedes": null,
+  "supersedes": "E5@1.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -102,7 +103,12 @@
       "version": "1.0.0",
       "date": "2026-11-01",
       "change": "bootstrapped from lean/laws.json (status there: \"empirical (provenance, not impossibility)\")"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "6f0a70fc94f23d2e1383febf6f38054f1ef06329ea972da30fc5e188af084eac"
+  "content_hash": "692777b41095c4afa3f6bdc64f2ded03f906cca189ca258cd257b4fa17439c3d"
 }

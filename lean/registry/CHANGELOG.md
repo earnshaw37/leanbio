@@ -4,6 +4,14 @@ Newest first. Each release is an immutable file `lawsets/lawset-<version>.json` 
 content hash, status and kind. `lawsets/current.json` names the current one. Laws are never deleted: a retired
 or contested law keeps its file, so a verdict computed against an older law set can be reproduced exactly.
 
+## Registry note (2026-12-26, no law set change)
+
+The 13 current laws naming both a hypothesis and a theorem now pin the theorem independently
+(`lean_ref.theorem_sha256`, #35). E1–E7, bioelectric-bistable-memory, coulomb-ground-contact,
+lif-spiking-state-bounds, passive-rc-network, perturb-pressure and rigid-body-kinematics each gain
+a patch version. Their prior versions are archived. The Lean statements, statuses and approvals
+are unchanged. All released law sets through 1.8.1 retain their original pins.
+
 ## Proposal note (2026-12-05, no law set change)
 
 Two candidate laws from the Sena lab plant-root electrophysiology papers (`claim-sources/sena-plant-morphogenesis/`,

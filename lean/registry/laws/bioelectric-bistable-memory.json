@@ -1,6 +1,6 @@
 {
   "law_id": "bioelectric-bistable-memory",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
   "domain": "bioelectricity",
@@ -11,9 +11,10 @@
     "module": "lean/Delphi/BioelectricMemory.lean",
     "theorem": "Delphi.BioelectricMemory.bistable_memory_law",
     "structure": "Delphi.BioelectricMemory.BistableVmem",
-    "commit": "9b93b860db8095706480eca74e304aa961ab0c34",
+    "commit": "23c38ad2d4b9c46a6f1b0158faae973751545635",
     "statement_sha256": "14c08bb0b5c305202647fe0f17d23e0e8133b262a560d1f7e44a54de02fefc76",
-    "content_hash": "b761ab463efb6d75deecddcc633330658a8eb8a1254b27f1e4dd90d92326f12c"
+    "theorem_sha256": "2e2d4ca497450e39d9274571e5db34ea644e8f6dd354c036ee0549cc954c03d7",
+    "content_hash": "5214bd21ee7efacba47d0fdc38561308c66ac2982b88659f51bec8b6e05b5218"
   },
   "statement_en": "For a non-excitable cell with cubic bistable ionic restoring current I(V) = g*(V - V_hyper)*(V - V_thresh)*(V - V_depol) satisfying V_hyper < V_thresh < V_depol and g > 0 (named hypothesis BistableVmem): (1) V_hyper and V_depol are linearly stable (I' > 0) while V_thresh is linearly unstable (I' < 0); (2) no autonomous single-cell trajectory V'(t) = -I(V(t)) can cross V_thresh in either direction without external forcing; (3) in any n-cell gap-junction-coupled network with conductances G_ij >= 0, both uniform memory states remain exact equilibria after deleting any subset of edges or excising any tissue fragment, and by a discrete maximum principle any tissue state initialized wholly above (or wholly below) V_thresh remains trapped in that memory basin for all t >= t0.",
   "hypotheses": [
@@ -117,7 +118,7 @@
     "levin-2022-tame-21"
   ],
   "introduced_in": null,
-  "supersedes": null,
+  "supersedes": "bioelectric-bistable-memory@1.0.0",
   "superseded_by": null,
   "retired_reason": null,
   "contested_with": [],
@@ -136,7 +137,12 @@
       "version": "1.0.0",
       "date": "2026-12-01",
       "change": "propose.mjs re-run in fractastical/delphi_private against lawset 1.8.1: candidate, same content hash. Constraints BM1, BM2, BM3 (the eliminating lemmas subthreshold_flip_rules_out, subthreshold_reset_rules_out, cut_basin_exit_rules_out) mapped to this law; claims linked. Neither field is hashed: version, hash and status are unchanged."
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "change": "Pin the accompanying theorem independently in lean_ref.theorem_sha256 (#35). No change to the declarations, scope, status or approval."
     }
   ],
-  "content_hash": "b761ab463efb6d75deecddcc633330658a8eb8a1254b27f1e4dd90d92326f12c"
+  "content_hash": "5214bd21ee7efacba47d0fdc38561308c66ac2982b88659f51bec8b6e05b5218"
 }

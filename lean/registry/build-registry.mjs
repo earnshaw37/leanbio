@@ -9,7 +9,7 @@
 //   node lean/registry/build-registry.mjs [--force] [--no-lean]
 import fs from 'node:fs';
 import path from 'node:path';
-import { REG, ROOT, LAWS_DIR, LAWSETS_DIR, readJson, writeJson, contentHash, statementText, gitHead, gitClean, leanCheck, parseAxioms, STANDARD_AXIOMS, sha256 } from './registry-lib.mjs';
+import { REG, ROOT, LAWS_DIR, LAWSETS_DIR, readJson, writeJson, contentHash, statementText, statementPins, gitHead, gitClean, leanCheck, parseAxioms, STANDARD_AXIOMS } from './registry-lib.mjs';
 
 const force = process.argv.includes('--force');
 const noLean = process.argv.includes('--no-lean');
@@ -112,7 +112,11 @@ const CSCOPE = { C7b: REF_SCOPE, C2a: REF_SCOPE, C8e: REF_SCOPE, C9c: REF_SCOPE,
 
 // constraint ids per law: from constraints.json (claim_id), empirical-E2 -> E2
 const consByLaw = {};
-for (const c of CONS.constraints) { const lid = c.claim_id.replace(/^empirical-/, ''); (consByLaw[lid] ||= []).push(c.id); }
+for (const c of CONS.constraints) {
+  if (!c.claim_id && c.law) continue; // Later RB/GC constraints reference Lean laws directly.
+  const lid = c.claim_id.replace(/^empirical-/, '');
+  (consByLaw[lid] ||= []).push(c.id);
+}
 
 function classify(l) {
   const s = l.status || '';
@@ -138,14 +142,14 @@ for (const l of LAWS.laws) {
   const structure = emp?.lean?.structure || emp?.lean?.definition || HYP_DEF[l.id] || null;
   let module = l.module || null;
   const theorem = l.theorem || null;
-  // The statement hashed is the structure (for an empirical hypothesis: the observation itself) or the theorem.
-  const declForHash = structure || theorem;
-  let stmt = module && declForHash ? statementText(modSrc(module), declForHash) : null;
-  if (module && declForHash && !stmt) { // declared in another module (E8 points at a Genotype theorem)
+  // Resolve the module first (E8 points at a Genotype theorem). Both pins must use that module.
+  const primary = structure || theorem;
+  if (module && primary && !statementText(modSrc(module) || '', primary)) {
     for (const f of fs.readdirSync(path.join(ROOT, 'lean/Delphi')).filter(f => f.endsWith('.lean'))) {
-      const s2 = statementText(modSrc('lean/Delphi/' + f), declForHash); if (s2) { module = 'lean/Delphi/' + f; stmt = s2; break; } } }
-  const src = module ? modSrc(module) : null;
-  if (declForHash && src && !stmt) console.warn(`warning: statement of ${declForHash} not found in ${module}`);
+      if (statementText(modSrc('lean/Delphi/' + f), primary)) { module = 'lean/Delphi/' + f; break; }
+    }
+  }
+  const pins = statementPins((module && modSrc(module)) ?? '', { structure, theorem });
   const hypotheses = [];
   if (emp) hypotheses.push({ name: structure, statement: emp.statement, value: emp.value ?? null, source: emp.source, observation: emp.observation });
   for (const [i, a] of (l.scope?.assumed || []).entries()) hypotheses.push({ name: `${l.id}#assumed-${i + 1}`, statement: a });
@@ -158,7 +162,7 @@ for (const l of LAWS.laws) {
     status,
     label: l.label || String(l.statement).split(/[.;:]/)[0].slice(0, 90),
     level: l.level,
-    lean_ref: { module, theorem, structure, commit: module ? (gitClean(module) ? HEAD : HEAD + '+dirty') : null, statement_sha256: stmt ? sha256(stmt) : null, content_hash: null },
+    lean_ref: { module, theorem, structure, commit: module ? (gitClean(module) ? HEAD : HEAD + '+dirty') : null, ...pins, content_hash: null },
     statement_en: l.statement,
     hypotheses,
     scope: { taxa: TAXA[l.id] || ['any'], life_stages: STAGES[l.id] || [], ranges: RANGES[l.id] || {}, basis: SCOPE_BASIS[l.id] || (TAXA[l.id] ? null : 'a theorem about a model: it applies wherever the design supplies the quantities it uses and accepts the hypotheses in scope.assumed'), kernelChecked: l.scope?.kernelChecked || [], assumed: l.scope?.assumed || [], note: emp?.scope || l.why || null },

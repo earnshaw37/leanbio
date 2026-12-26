@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { REG, ROOT, LAWS_DIR, readJson, loadLaws, listLawsets, loadLawset, contentHash, statementText, validate, sha256, scratchDir, loadLawVersion } from './registry-lib.mjs';
+import { REG, ROOT, LAW_VERSIONS_DIR, readJson, loadLaws, listLawsets, loadLawset, contentHash, pinProblems, statementPins, statementText, validate, sha256, scratchDir, loadLawVersion } from './registry-lib.mjs';
 import { releaseProblems } from './release.mjs';
 import { propose } from './propose.mjs';
 
@@ -31,24 +31,54 @@ async function checkAsync(name, realFn, brokenFn) {
 }
 const clone = x => JSON.parse(JSON.stringify(x));
 const laws = loadLaws();
+const versions = [...laws, ...loadLaws(LAW_VERSIONS_DIR)];
 const schema = readJson(path.join(REG, 'laws-registry.schema.json'));
+const e2 = laws.find(l => l.law_id === 'E2');
+const e2WithPin = pin => ({ ...e2, lean_ref: { ...e2.lean_ref, theorem_sha256: pin } });
 
 // 1. schema
 const schemaErrs = ls => ls.flatMap(l => validate(schema, l).map(e => `${l.law_id}: ${e}`));
-check('schema: every law file validates', () => schemaErrs(laws), () => { const b = clone(laws); b[0].kind = 'chemical'; b[1].status = 'accepted'; b[1].approval = { approved_by_role: 'someone@example.org', date: 'x', basis: 'x' }; return schemaErrs(b); });
+check('schema: current and archived law files validate', () => schemaErrs(versions), () => { const b = clone(laws); b[0].kind = 'chemical'; b[1].status = 'accepted'; b[1].approval = { approved_by_role: 'someone@example.org', date: 'x', basis: 'x' }; return schemaErrs(b); });
+for (const [label, invalid] of [['null', null], ['uppercase', 'A'.repeat(64)], ['short', 'a'.repeat(63)]]) {
+  check(`schema: reject ${label} theorem_sha256`, () => schemaErrs([e2]), () => schemaErrs([e2WithPin(invalid)]));
+}
+check('schema: a separate theorem pin requires a pair', () => schemaErrs([e2]),
+  () => { const b = clone(e2); delete b.lean_ref.structure; return schemaErrs([b]); });
 
 // 2. content hashes
 const hashErrs = ls => ls.flatMap(l => [contentHash(l) !== l.content_hash ? `${l.law_id}: content_hash` : null, l.lean_ref.content_hash !== l.content_hash ? `${l.law_id}: lean_ref.content_hash` : null].filter(Boolean));
-check('hashes: content_hash matches the hashed fields', () => hashErrs(laws), () => { const b = clone(laws); b[3].statement_en += ' (edited without a version bump)'; return hashErrs(b); });
+check('hashes: content_hash matches the hashed fields', () => hashErrs(versions), () => { const b = clone(laws); b[3].statement_en += ' (edited without a version bump)'; return hashErrs(b); });
+check('hashes: theorem_sha256 participates in content_hash', () => hashErrs([e2]), () => hashErrs([e2WithPin('0'.repeat(64))]));
+const legacy = loadLawVersion('E2', '1.1.0');
+const legacyHash = pin => contentHash({ ...legacy, lean_ref: { ...legacy.lean_ref, theorem_sha256: pin } });
+check('hashes: omitted theorem pin preserves a released hash, explicit null changes it',
+  () => legacyHash(undefined) === legacy.content_hash, () => legacyHash(null) === legacy.content_hash);
 
 // 3. statement drift against the Lean source now on disk
-const driftErrs = (ls, readSrc) => ls.filter(l => l.lean_ref.module && l.lean_ref.statement_sha256).flatMap(l => {
-  const p = path.join(ROOT, l.lean_ref.module); if (!fs.existsSync(p)) return [`${l.law_id}: module ${l.lean_ref.module} missing`];
-  const t = statementText(readSrc(p), l.lean_ref.structure || l.lean_ref.theorem);
-  return t && sha256(t) === l.lean_ref.statement_sha256 ? [] : [`${l.law_id}: statement of ${l.lean_ref.structure || l.lean_ref.theorem} changed in ${l.lean_ref.module} (bump the law's version)`];
-});
-check('pins: each statement_sha256 matches the statement in its module', () => driftErrs(laws, p => fs.readFileSync(p, 'utf8')),
-  () => driftErrs(laws.filter(l => l.law_id === 'E2'), p => fs.readFileSync(p, 'utf8').replace('hi : b ≤ (3.02 : ℝ)', 'hi : b ≤ (3.05 : ℝ)')));
+const src = fs.readFileSync(path.join(ROOT, e2.lean_ref.module), 'utf8');
+const structureEdit = src.replace('hi : b ≤ (3.02 : ℝ)', 'hi : b ≤ (3.05 : ℝ)');
+const theoremEdit = src.replace(/theorem weight_ratio_band\b[\s\S]*?:=/, t => t.replace('3.02', '3.05'));
+const proofEdit = src.replace(/theorem weight_ratio_band\b[\s\S]*?:=/, t => t.replace(':=', '  /- bound -/ := id <|'));
+const missingTheorem = src.replace('theorem weight_ratio_band ', 'theorem renamed_band ');
+check('pins: each current declaration matches its module', () => laws.flatMap(l => pinProblems(l)),
+  () => pinProblems(e2, () => structureEdit).filter(e => e.includes('statement_sha256')));
+check('pins: theorem-only drift fails, proof and formatting edits pass',
+  () => proofEdit !== src && pinProblems(e2, () => proofEdit),
+  () => pinProblems(e2, () => theoremEdit).filter(e => e.includes('theorem_sha256')));
+check('pins: both declarations must resolve in the same module',
+  () => pinProblems(e2), () => pinProblems(e2, () => missingTheorem).filter(e => e.includes(e2.lean_ref.theorem)));
+check('pins: a single theorem keeps its original statement pin', () => {
+  const { theorem } = e2.lean_ref;
+  const pins = statementPins(src, { theorem });
+  return pins.statement_sha256 === sha256(statementText(src, theorem)) && !('theorem_sha256' in pins);
+}, () => statementPins(theoremEdit, { theorem: e2.lean_ref.theorem }).statement_sha256 === e2.lean_ref.theorem_sha256);
+check('release: a current pair cannot omit its theorem pin even with recomputed hashes',
+  () => releaseProblems([e2]), () => {
+    const b = clone(e2);
+    delete b.lean_ref.theorem_sha256;
+    b.lean_ref.content_hash = b.content_hash = contentHash(b);
+    return releaseProblems([b]).filter(e => e.includes('theorem_sha256'));
+  });
 
 // 4. law-set reproducibility: every law each law set pins exists AT THE PINNED VERSION (current file or archived
 // snapshot in law-versions/) with the pinned hash; nothing is deleted

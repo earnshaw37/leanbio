@@ -29,7 +29,10 @@ export const sha256 = s => crypto.createHash('sha256').update(s).digest('hex');
 export function hashedView(law) {
   const r = law.lean_ref || {};
   return { law_id: law.law_id, version: law.version, kind: law.kind, class: law.class,
-    lean_ref: { module: r.module ?? null, theorem: r.theorem ?? null, structure: r.structure ?? null, statement_sha256: r.statement_sha256 ?? null },
+    lean_ref: { module: r.module ?? null, theorem: r.theorem ?? null, structure: r.structure ?? null,
+      statement_sha256: r.statement_sha256 ?? null,
+      // As with browser_check, canonical() must omit this key for pre-existing versions.
+      theorem_sha256: r.theorem_sha256 },
     statement_en: law.statement_en, hypotheses: law.hypotheses ?? [], scope: law.scope ?? null, shared_scope: law.shared_scope ?? null,
     non_vacuity_witness: law.non_vacuity_witness ?? null,
     // The declarative check (lean/eliminate/browser-check-declared.fragment.mjs) IS part of what the law says
@@ -94,6 +97,37 @@ export function statementText(src, fqName) {
   }
   else { const p = code.indexOf(':=', start); end = p < 0 ? code.length : p; }
   return code.slice(start, end).replace(/\s+/g, ' ').trim();
+}
+
+/** Preserve the primary statement pin and independently pin a theorem paired with a hypothesis. */
+export function statementPins(src, { structure, theorem }) {
+  const digest = name => {
+    const text = statementText(src, name);
+    if (!text) throw new Error(`declaration ${name} not found`);
+    return sha256(text);
+  };
+  const primary = structure || theorem;
+  const pins = { statement_sha256: primary ? digest(primary) : null };
+  if (structure && theorem) pins.theorem_sha256 = digest(theorem);
+  return pins;
+}
+
+/** Check current files against source. Archived versions are verified against their lawset hashes. */
+export function pinProblems({ law_id, lean_ref: ref }, readSrc = p => fs.readFileSync(p, 'utf8')) {
+  const primary = ref.structure || ref.theorem;
+  if (primary && !ref.module) return [`${law_id}: missing module for ${primary}`];
+  let expected;
+  try {
+    const src = primary ? readSrc(path.join(ROOT, ref.module)) : '';
+    expected = statementPins(src, ref);
+  } catch (err) {
+    return [`${law_id}: ${ref.module}: ${err.message}`];
+  }
+  const errors = [];
+  for (const [key, name] of [['statement_sha256', primary], ['theorem_sha256', ref.theorem]]) {
+    if (ref[key] !== expected[key]) errors.push(`${law_id}: ${key} mismatch for ${name} in ${ref.module} (check the pin or bump the law's version)`);
+  }
+  return errors;
 }
 
 export function gitHead() { const r = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : null; }
